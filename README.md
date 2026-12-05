@@ -8,10 +8,10 @@ PMB SMART adalah aplikasi web pembelajaran yang memprediksi kemungkinan penerima
 ## Tampilan dan Dokumentasi
 
 ### Arsitektur Sistem
-![Arsitektur PMB SMART](assets/arsitektur.svg)
+![Arsitektur PMB SMART](arsitektur.svg)
 
 ### Alur Prediksi
-![Alur prediksi PMB SMART](assets/alur-prediksi.svg)
+![Alur prediksi PMB SMART](alur-prediksi.svg)
 
 ## Fitur
 - Input nilai rapor, skor tes, dan nilai wawancara.
