@@ -70,3 +70,22 @@ python train_model.py
 
 ## Pengembang
 Proyek praktikum Artificial Intelligence — PMB SMART.
+
+## Dokumentasi API
+
+| Endpoint | Method | Fungsi |
+|---|---|---|
+| `/` | GET | Menampilkan halaman utama |
+| `/predict` | POST | Memproses prediksi penerimaan mahasiswa |
+| `/api/riwayat` | GET | Mengambil riwayat prediksi dalam format JSON |
+| `/hapus-riwayat` | POST | Menghapus seluruh riwayat prediksi |
+
+## Pengujian Sistem
+
+Pengujian dilakukan menggunakan data simulasi untuk memastikan sistem dapat menerima input, menghasilkan prediksi, menampilkan probabilitas, dan menyimpan hasil ke database SQLite.
+
+## Pengembangan Selanjutnya
+
+- Menggunakan dataset penerimaan mahasiswa yang lebih besar dan representatif.
+- Melakukan evaluasi model dengan metrik klasifikasi.
+- Mengembangkan dashboard untuk analisis hasil prediksi.
