@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PMB SMART - Sistem Prediksi Penerimaan Mahasiswa</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #fff0f5;
+        margin: 0;
+        color: #333;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: #222;
+        color: white;
+        padding: 20px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        font-size: 23px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+      }
+
+      .nav-menu a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 14px;
+      }
+
+      .nav-menu a:hover {
+        color: #f2b6d0;
+      }
+
+      /* HEADER */
+      .hero {
+        text-align: center;
+        padding: 45px 20px 25px;
+      }
+
+      .hero h1 {
+        color: #bd4e82;
+        font-size: 34px;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        color: #777;
+        line-height: 1.6;
+      }
+
+      /* CONTAINER */
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 15px 20px 50px;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px #00000010;
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        color: #bd4e82;
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      .description {
+        color: #777;
+        margin-bottom: 25px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* FORM */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 9px;
+        font-size: 14px;
+      }
+
+      input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #d66b9c;
+        box-shadow: 0 0 5px #d66b9c50;
+      }
+
+      button {
+        padding: 14px;
+        background: #c04f85;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #a83d6c;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-prediksi {
+        width: 100%;
+        margin-top: 25px;
+      }
+
+      /* HASIL */
+      #hasil {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .success {
+        background: #dcfce7;
+        color: #176b3a;
+      }
+
+      .error {
+        background: #fee4e2;
+        color: #b42318;
+      }
+
+      .result-title {
+        font-size: 23px;
+        font-weight: bold;
+      }
+
+      /* RIWAYAT */
+      .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn-hapus {
+        background: #b42318;
+        padding: 11px 18px;
+        margin: 0;
+        width: auto;
+      }
+
+      .btn-hapus:hover {
+        background: #8f1d14;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        min-width: 750px;
+      }
+
+      th,
+      td {
+        border: 1px solid #eee;
+        padding: 13px 10px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      th {
+        background: #e7c6d7;
+        color: #333;
+      }
+
+      tr:nth-child(even) {
+        background: #fff8fb;
+      }
+
+      .status-lolos {
+        color: #176b3a;
+        font-weight: bold;
+      }
+
+      .status-tidak {
+        color: #b42318;
+        font-weight: bold;
+      }
+
+      #pesanRiwayat {
+        color: #777;
+        text-align: center;
+        padding: 10px;
+      }
+
+      footer {
+        text-align: center;
+        background: #222;
+        color: white;
+        padding: 22px;
+        font-size: 13px;
+      }
+
+      @media (max-width: 700px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-menu a {
+          margin: 0 8px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 27px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+
+        .history-header {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="/" class="brand">PMB SMART</a>
+
+      <div class="nav-menu">
+        <a href="#formPrediksi">Beranda</a>
+        <a href="#riwayat">Riwayat Prediksi</a>
+      </div>
+    </nav>
+
+    <!-- HEADER -->
+    <section class="hero">
+      <h1>Sistem Prediksi Penerimaan Mahasiswa Baru</h1>
+      <p>
+        Sistem berbasis Artificial Intelligence untuk membantu memprediksi
+        kemungkinan kelulusan calon mahasiswa.
+      </p>
+    </section>
+
+    <main class="container">
+      <!-- FORM PREDIKSI -->
+      <section class="card" id="formPrediksi">
+        <h2 class="section-title">Formulir Penilaian Calon Mahasiswa</h2>
+
+        <p class="description">
+          Masukkan nilai rapor, skor tes, dan nilai wawancara untuk mendapatkan
+          hasil prediksi.
+        </p>
+
+        <form id="formInput">
+          <div class="form-grid">
+            <div>
+              <label for="rapor">Nilai Rapor (0-100)</label>
+              <input
+                type="number"
+                id="rapor"
+                min="0"
+                max="100"
+                step="any"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="tes">Skor Tes (0-100)</label>
+              <input
+                type="number"
+                id="tes"
+                min="0"
+                max="100"
+                step="any"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="wawancara">Nilai Wawancara (0-100)</label>
+              <input
+                type="number"
+                id="wawancara"
+                min="0"
+                max="100"
+                step="any"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" id="tombolPrediksi" class="btn-prediksi">
+            Prediksi Sekarang
+          </button>
+        </form>
+
+        <div id="hasil"></div>
+      </section>
+
+      <!-- RIWAYAT PREDIKSI -->
+      <section class="card" id="riwayat">
+        <div class="history-header">
+          <h2 class="section-title">Riwayat Prediksi</h2>
+
+          <button type="button" id="btnHapusRiwayat" class="btn-hapus">
+            Hapus Semua Riwayat
+          </button>
+        </div>
+
+        <p class="description">
+          Daftar hasil prediksi calon mahasiswa yang tersimpan secara otomatis
+          dalam database.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Waktu</th>
+                <th>Nilai Rapor</th>
+                <th>Skor Tes</th>
+                <th>Wawancara</th>
+                <th>Prediksi</th>
+                <th>Probabilitas</th>
+              </tr>
+            </thead>
+
+            <tbody id="isiRiwayat">
+              <tr>
+                <td colspan="7">Memuat riwayat...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="pesanRiwayat"></p>
+      </section>
+    </main>
+
+    <footer>PMB SMART - Sistem Prediksi Penerimaan Mahasiswa Baru</footer>
+
+    <script>
+      // MENGAMBIL DAN MENAMPILKAN RIWAYAT
+      async function muatRiwayat() {
+        const tabel = document.getElementById("isiRiwayat");
+        const pesan = document.getElementById("pesanRiwayat");
+
+        try {
+          const response = await fetch("/api/riwayat");
+
+          if (!response.ok) {
+            throw new Error("Gagal mengambil riwayat.");
+          }
+
+          const data = await response.json();
+
+          tabel.replaceChildren();
+          pesan.textContent = "";
+
+          if (data.length === 0) {
+            const baris = document.createElement("tr");
+            const kolom = document.createElement("td");
+
+            kolom.colSpan = 7;
+            kolom.textContent = "Belum ada riwayat prediksi.";
+
+            baris.appendChild(kolom);
+            tabel.appendChild(baris);
+
+            return;
+          }
+
+          data.forEach((item) => {
+            const baris = document.createElement("tr");
+
+            const nilai = [
+              item.id,
+              item.waktu,
+              item.nilai_rapor,
+              item.skor_tes,
+              item.nilai_wawancara,
+            ];
+
+            nilai.forEach((value) => {
+              const kolom = document.createElement("td");
+              kolom.textContent = value;
+              baris.appendChild(kolom);
+            });
+
+            const kolomPrediksi = document.createElement("td");
+
+            kolomPrediksi.textContent =
+              Number(item.prediksi) === 1 ? "Lolos" : "Tidak Lolos";
+
+            kolomPrediksi.className =
+              Number(item.prediksi) === 1 ? "status-lolos" : "status-tidak";
+
+            baris.appendChild(kolomPrediksi);
+
+            const kolomProbabilitas = document.createElement("td");
+
+            kolomProbabilitas.textContent =
+              (Number(item.probabilitas) * 100).toFixed(2) + "%";
+
+            baris.appendChild(kolomProbabilitas);
+
+            tabel.appendChild(baris);
+          });
+        } catch (error) {
+          tabel.replaceChildren();
+
+          const baris = document.createElement("tr");
+          const kolom = document.createElement("td");
+
+          kolom.colSpan = 7;
+          kolom.textContent = "Riwayat gagal dimuat.";
+
+          baris.appendChild(kolom);
+          tabel.appendChild(baris);
+
+          pesan.textContent = error.message;
+        }
+      }
+
+      // PROSES PREDIKSI AI
+      document
+        .getElementById("formInput")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const hasil = document.getElementById("hasil");
+          const tombol = document.getElementById("tombolPrediksi");
+
+          const payload = {
+            nilai_rapor: Number(document.getElementById("rapor").value),
+            skor_tes: Number(document.getElementById("tes").value),
+            nilai_wawancara: Number(document.getElementById("wawancara").value),
+          };
+
+          if (
+            Object.values(payload).some(
+              (nilai) => !Number.isFinite(nilai) || nilai < 0 || nilai > 100,
+            )
+          ) {
+            hasil.style.display = "block";
+            hasil.className = "error";
+            hasil.textContent = "Semua nilai harus berada antara 0 sampai 100.";
+
+            return;
+          }
+
+          tombol.disabled = true;
+          tombol.textContent = "Sedang Memproses...";
+
+          hasil.style.display = "block";
+          hasil.className = "";
+          hasil.textContent = "Sedang memproses prediksi AI...";
+
+          try {
+            const response = await fetch("/predict", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(payload),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || "Prediksi gagal.");
+            }
+
+            hasil.className = "success";
+
+            const judul = document.createElement("div");
+            judul.className = "result-title";
+            judul.textContent = "Hasil: " + data.label;
+
+            const probabilitas = document.createElement("p");
+            probabilitas.textContent =
+              "Probabilitas Lolos: " + data.persentase + "%";
+
+            const keterangan = document.createElement("p");
+            keterangan.textContent = "Prediksi berhasil diproses oleh AI.";
+
+            const catatan = document.createElement("small");
+            catatan.textContent =
+              "Hasil merupakan simulasi berdasarkan dataset latihan.";
+
+            hasil.replaceChildren(judul, probabilitas, keterangan, catatan);
+
+            // PERBARUI RIWAYAT OTOMATIS
+            await muatRiwayat();
+
+            document.getElementById("formInput").reset();
+          } catch (error) {
+            hasil.className = "error";
+            hasil.textContent = error.message;
+          } finally {
+            tombol.disabled = false;
+            tombol.textContent = "Prediksi Sekarang";
+          }
+        });
+
+      // HAPUS SEMUA RIWAYAT
+      document
+        .getElementById("btnHapusRiwayat")
+        .addEventListener("click", async function () {
+          const yakin = confirm(
+            "Apakah kamu yakin ingin menghapus semua riwayat prediksi?",
+          );
+
+          if (!yakin) {
+            return;
+          }
+
+          const tombol = document.getElementById("btnHapusRiwayat");
+
+          tombol.disabled = true;
+          tombol.textContent = "Menghapus...";
+
+          try {
+            const response = await fetch("/hapus-riwayat", {
+              method: "POST",
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || "Gagal menghapus riwayat.");
+            }
+
+            await muatRiwayat();
+
+            alert(data.message || "Semua riwayat berhasil dihapus.");
+          } catch (error) {
+            alert(error.message);
+          } finally {
+            tombol.disabled = false;
+            tombol.textContent = "Hapus Semua Riwayat";
+          }
+        });
+
+      // MUAT RIWAYAT SAAT WEBSITE DIBUKA
+      muatRiwayat();
+    </script>
+  </body>
+</html>

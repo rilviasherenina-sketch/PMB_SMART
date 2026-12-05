@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat Prediksi - PMB SMART</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #fff0f5;
+        margin: 0;
+        padding: 30px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #222;
+        padding: 16px 24px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+      }
+
+      .navbar a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .brand {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .nav-menu a {
+        margin-left: 20px;
+      }
+
+      .navbar a:hover {
+        color: #e7c6d7;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+
+      h1 {
+        text-align: center;
+        color: #c04b7c;
+      }
+
+      p {
+        text-align: center;
+        color: #555;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background: #e7c6d7;
+        color: #333;
+      }
+
+      tr:nth-child(even) {
+        background: #fff8fb;
+      }
+
+      .kembali {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 16px;
+        background: #e7c6d7;
+        color: #333;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+
+      .kembali:hover {
+        background: #ddb6c4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="brand">PMB SMART</a>
+
+      <div class="nav-menu">
+        <a href="/">Beranda</a>
+        <a href="/riwayat">Riwayat Prediksi</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h1>Riwayat Prediksi PMB SMART</h1>
+
+      <p>Daftar hasil prediksi calon mahasiswa.</p>
+
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Waktu</th>
+          <th>Nilai Rapor</th>
+          <th>Skor Tes</th>
+          <th>Wawancara</th>
+          <th>Prediksi</th>
+          <th>Probabilitas</th>
+        </tr>
+
+        {% for item in data %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.waktu }}</td>
+          <td>{{ item.nilai_rapor }}</td>
+          <td>{{ item.skor_tes }}</td>
+          <td>{{ item.nilai_wawancara }}</td>
+          <td>{{ "Lolos" if item.prediksi == 1 else "Tidak Lolos" }}</td>
+          <td>{{ "%.2f"|format(item.probabilitas * 100) }}%</td>
+        </tr>
+
+        {% else %}
+        <tr>
+          <td colspan="7">Belum ada riwayat prediksi.</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <a href="/" class="kembali">Kembali ke Halaman Utama</a>
+    </div>
+  </body>
+</html>
