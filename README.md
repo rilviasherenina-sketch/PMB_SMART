@@ -89,3 +89,14 @@ Pengujian dilakukan menggunakan data simulasi untuk memastikan sistem dapat mene
 - Menggunakan dataset penerimaan mahasiswa yang lebih besar dan representatif.
 - Melakukan evaluasi model dengan metrik klasifikasi.
 - Mengembangkan dashboard untuk analisis hasil prediksi.
+
+- ## Screenshot Aplikasi
+
+### Halaman Utama
+![Halaman Utama](tampilan-utama.png)
+
+### Hasil Prediksi
+![Hasil Prediksi](hasil-prediksi.png)
+
+### Riwayat Prediksi
+![Riwayat Prediksi](riwayat-prediksi.png)
