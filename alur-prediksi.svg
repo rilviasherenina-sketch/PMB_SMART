@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300">
+<defs><style>.t{font:bold 25px Arial;fill:#252525}.h{font:bold 19px Arial;fill:#b51f59}.s{font:16px Arial;fill:#444}.b{fill:#fff;stroke:#e85b91;stroke-width:2}.p{fill:#ffe5ef;stroke:#e85b91;stroke-width:2}.a{stroke:#444;stroke-width:3;fill:none;marker-end:url(#m)}</style><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#444"/></marker></defs>
+<rect width="1100" height="300" rx="20" fill="#fff9fb"/><text x="550" y="42" text-anchor="middle" class="t">Alur Prediksi PMB SMART</text>
+<g><rect x="35" y="100" width="190" height="110" rx="15" class="p"/><text x="130" y="140" text-anchor="middle" class="h">1. Input Data</text><text x="130" y="172" text-anchor="middle" class="s">Rapor, tes,</text><text x="130" y="193" text-anchor="middle" class="s">wawancara</text></g>
+<g><rect x="310" y="100" width="190" height="110" rx="15" class="b"/><text x="405" y="140" text-anchor="middle" class="h">2. Validasi</text><text x="405" y="172" text-anchor="middle" class="s">Memeriksa nilai</text><text x="405" y="193" text-anchor="middle" class="s">yang dimasukkan</text></g>
+<g><rect x="585" y="100" width="190" height="110" rx="15" class="p"/><text x="680" y="140" text-anchor="middle" class="h">3. Prediksi AI</text><text x="680" y="172" text-anchor="middle" class="s">Model menghitung</text><text x="680" y="193" text-anchor="middle" class="s">hasil dan probabilitas</text></g>
+<g><rect x="860" y="100" width="205" height="110" rx="15" class="b"/><text x="962" y="140" text-anchor="middle" class="h">4. Hasil</text><text x="962" y="172" text-anchor="middle" class="s">Tampil dan tersimpan</text><text x="962" y="193" text-anchor="middle" class="s">di riwayat</text></g>
+<path d="M225 155 H300 M500 155 H575 M775 155 H850" class="a"/>
+</svg>

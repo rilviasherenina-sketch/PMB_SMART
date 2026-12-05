@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+<defs><style>
+.t{font: bold 25px Arial;fill:#252525}.s{font:18px Arial;fill:#383838}.h{font:bold 20px Arial;fill:#b51f59}
+.b{fill:#fff;stroke:#e85b91;stroke-width:2}.p{fill:#ffe5ef;stroke:#e85b91;stroke-width:2}
+.a{stroke:#444;stroke-width:3;fill:none;marker-end:url(#m)}
+</style><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#444"/></marker></defs>
+<rect width="1100" height="430" rx="22" fill="#fff9fb"/>
+<text x="550" y="48" text-anchor="middle" class="t">Arsitektur Sistem PMB SMART</text>
+<rect x="55" y="145" width="220" height="125" rx="16" class="p"/>
+<text x="165" y="190" text-anchor="middle" class="h">Pengguna</text><text x="165" y="225" text-anchor="middle" class="s">Mengisi data calon</text><text x="165" y="250" text-anchor="middle" class="s">mahasiswa</text>
+<rect x="405" y="125" width="280" height="165" rx="16" class="b"/>
+<text x="545" y="170" text-anchor="middle" class="h">Aplikasi Flask</text><text x="545" y="210" text-anchor="middle" class="s">Validasi input</text><text x="545" y="240" text-anchor="middle" class="s">Prediksi dan riwayat</text>
+<rect x="825" y="75" width="220" height="120" rx="16" class="p"/>
+<text x="935" y="120" text-anchor="middle" class="h">Model AI</text><text x="935" y="155" text-anchor="middle" class="s">Scikit-learn</text>
+<rect x="825" y="245" width="220" height="120" rx="16" class="p"/>
+<text x="935" y="290" text-anchor="middle" class="h">Database</text><text x="935" y="325" text-anchor="middle" class="s">SQLite</text>
+<path d="M275 207 H395" class="a"/><path d="M685 165 H815" class="a"/><path d="M685 250 H815" class="a"/>
+<text x="550" y="350" text-anchor="middle" class="s">Hasil prediksi ditampilkan kembali kepada pengguna</text>
+<path d="M545 290 V330" stroke="#444" stroke-width="2" fill="none"/>
+</svg>

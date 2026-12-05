@@ -1,41 +1,72 @@
 # PMB SMART
-## Sistem Prediksi Penerimaan Mahasiswa Baru Berbasis Artificial Intelligence
+### Sistem Prediksi Penerimaan Mahasiswa Baru Berbasis Artificial Intelligence
 
-### Deskripsi
-PMB SMART merupakan aplikasi berbasis web yang menggunakan Artificial Intelligence untuk memprediksi kemungkinan penerimaan calon mahasiswa baru berdasarkan nilai rapor, skor tes, dan nilai wawancara.
+PMB SMART adalah aplikasi web pembelajaran yang memprediksi kemungkinan penerimaan calon mahasiswa berdasarkan nilai rapor, skor tes, dan nilai wawancara.
 
-### Fitur Utama
-- Input nilai rapor calon mahasiswa.
-- Input skor tes.
-- Input nilai wawancara.
-- Prediksi hasil penerimaan mahasiswa.
-- Menampilkan probabilitas prediksi.
-- Menyimpan riwayat hasil prediksi.
-- Melihat dan menghapus riwayat prediksi.
+> **Catatan:** Proyek ini menggunakan data simulasi untuk keperluan pembelajaran. Hasil prediksi bukan keputusan penerimaan resmi dan tidak boleh menjadi satu-satunya dasar pengambilan keputusan.
 
-### Teknologi yang Digunakan
+## Tampilan dan Dokumentasi
+
+### Arsitektur Sistem
+![Arsitektur PMB SMART](assets/arsitektur.svg)
+
+### Alur Prediksi
+![Alur prediksi PMB SMART](assets/alur-prediksi.svg)
+
+## Fitur
+- Input nilai rapor, skor tes, dan nilai wawancara.
+- Menampilkan hasil prediksi dan probabilitas.
+- Menyimpan hasil prediksi ke database SQLite.
+- Menampilkan riwayat prediksi.
+- Menghapus seluruh riwayat prediksi.
+
+## Teknologi
 - Python
 - Flask
 - Scikit-learn
-- Pandas
-- NumPy
+- Joblib
 - SQLite
 - HTML, CSS, dan JavaScript
 
-### Struktur Proyek
-- `app.py` – Menjalankan aplikasi Flask dan API.
-- `train_model.py` – Melatih model Machine Learning.
-- `model_pmb.joblib` – Model hasil pelatihan.
-- `templates/` – File tampilan aplikasi.
-- `requirements.txt` – Daftar library yang dibutuhkan.
+## Struktur Berkas Utama
+```text
+PMB_SMART/
+├── app.py
+├── train_model.py
+├── model_pmb.joblib
+├── requirements.txt
+├── templates/
+│   ├── index.html
+│   └── riwayat.html
+└── README.md
+```
 
-### Cara Menjalankan
-1. Clone repository.
-2. Buat dan aktifkan virtual environment.
-3. Install library dengan `pip install -r requirements.txt`.
-4. Jalankan model dengan `python train_model.py` jika model belum tersedia.
-5. Jalankan aplikasi dengan `python app.py`.
-6. Buka `http://127.0.0.1:5000/` di browser.
+## Cara Menjalankan
+Pastikan Python sudah terpasang, lalu jalankan perintah berikut dari folder proyek:
 
-### Catatan
-Proyek ini merupakan simulasi pembelajaran Artificial Intelligence dan menggunakan data simulasi, bukan sistem seleksi penerimaan mahasiswa resmi.
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Buka alamat berikut di browser:
+
+```text
+http://127.0.0.1:5000/
+```
+
+Jika ingin melatih ulang model, jalankan:
+
+```bash
+python train_model.py
+```
+
+## Catatan Pengembangan
+- `app.py` menjalankan aplikasi Flask, menangani prediksi, dan menyediakan API riwayat.
+- `train_model.py` melatih model Machine Learning.
+- `model_pmb.joblib` menyimpan model yang digunakan aplikasi.
+- `templates/` berisi halaman antarmuka aplikasi.
+- Database `log_pmb.db` dibuat secara lokal oleh aplikasi dan tidak perlu diunggah ke repository.
+
+## Pengembang
+Proyek praktikum Artificial Intelligence — PMB SMART.
